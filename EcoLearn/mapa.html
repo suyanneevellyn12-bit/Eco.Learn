@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecolearn | Pontos de Reciclagem</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <link rel="stylesheet" href="CSS/mapaK.css">
+</head>
+<body>
+  <header class="navbar">
+			<a class="logo" href="index.html">EcoLearn</a>
+
+			<nav>
+				<a href="index.html">Home</a>
+				<a href="Learning/learning.html">Aprendizado</a>
+				<a href="atividadeEmGrupo.html">Desafios</a>
+				<a class="ativo" href="mapa.html">Mapa</a>
+			</nav>
+
+			<button class="botao" type="button" onclick="location.href='login.html'">LOGIN</button>
+		</header>
+
+  <main class="layout">
+    <section class="painel-mapa">
+      <div class="barra-mapa">
+        <div class="botoes-vista">
+          <button class="tag ativo">Mapa</button>
+        </div>
+        <div class="caixa-busca">
+          <input type="search" placeholder="CEP, cidade ou endereço" aria-label="Buscar localização">
+          <button>Go</button>
+        </div>
+      </div>
+
+      <div id="map"></div>
+
+      <div class="cartao-flutuante visao-geral">
+        <div class="titulo-card">Visão geral</div>
+        <p>Pontos de coleta ativos no Brasil com filtros rápidos e detalhamento.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pezinho">
+    <div class="caixa-novidades">
+      <a class="marca-pe" href="index.html">EcoLearn</a>
+
+      <form class="form-novidades">
+        <label for="newsletter-email">Receba novidades</label>
+        <input id="newsletter-email" type="email" placeholder="Seu e-mail">
+        <button type="submit">Login</button>
+      </form>
+    </div>
+
+    <div class="sitezinho">www.ecolearn.com.br</div>
+
+    <div class="colunas-pe">
+      <div>
+        <h3>Sobre</h3>
+        <p>Uma plataforma criada para aprender sustentabilidade com a&ccedil;&otilde;es simples, desafios e conte&uacute;dos pr&aacute;ticos.</p>
+      </div>
+
+      <div>
+        <h3>Links</h3>
+        <a href="index.html">Home</a>
+        <a href="Learning/learning.html">Aprendizado</a>
+        <a href="atividadeEmGrupo.html">Desafios</a>
+        <a href="mapa.html">Mapa</a>
+      </div>
+
+      <div>
+        <h3>Equipe</h3>
+        <p>Turma - CC1A42</p>
+        <p>Ci&ecirc;ncia da Computa&ccedil;&atilde;o</p>
+      </div>
+
+      <div>
+        <h3>Contato</h3>
+        <p>Goi&acirc;nia, GO</p>
+        <p>ecolearn@email.com</p>
+        <p>(62) 99153-5797</p>
+      </div>
+    </div>
+
+    <div class="assinatura-final">&copy; Copyright 2026 EcoLearn. Todos os direitos reservados.</div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="JS/mapa.js"></script>
+</body>
+</html>

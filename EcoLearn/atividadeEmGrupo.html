@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Desafios - Sustentabilidade</title>
+
+    <link rel="stylesheet" href="CSS/desafios.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a class="logo" href="index.html">EcoLearn</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="Learning/learning.html">Aprendizado</a>
+            <a class="ativo" href="atividadeEmGrupo.html">Desafios</a>
+            <a href="mapa.html">Mapa</a>
+        </nav>
+
+        <button class="botao" type="button"
+            onclick="location.href='login.html'">
+            LOGIN
+        </button>
+
+    </header>
+
+    <!-- CONTAINER -->
+    <div class="container">
+
+        <h1>Meus Desafios</h1>
+
+        <!-- BARRA DE PROGRESSO -->
+        <div class="progress-container">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <p class="progress-text">
+            Progresso:
+            <span id="currentPoints">0</span>/100
+        </p>
+
+        <!-- DESAFIOS -->
+        <div class="challenges-grid" id="challengesGrid"></div>
+
+    </div>
+
+    <footer class="pezinho">
+        <div class="caixa-novidades">
+            <a class="marca-pe" href="index.html">EcoLearn</a>
+
+            <form class="form-novidades">
+                <label for="newsletter-email">Receba novidades</label>
+                <input id="newsletter-email" type="email" placeholder="Seu e-mail">
+                <button type="submit">Login</button>
+            </form>
+        </div>
+
+        <div class="sitezinho">www.ecolearn.com.br</div>
+
+        <div class="colunas-pe">
+            <div>
+                <h3>Sobre</h3>
+                <p>Uma plataforma criada para aprender sustentabilidade com a&ccedil;&otilde;es simples, desafios e conte&uacute;dos pr&aacute;ticos.</p>
+            </div>
+
+            <div>
+                <h3>Links</h3>
+                <a href="index.html">Home</a>
+                <a href="Learning/learning.html">Aprendizado</a>
+                <a href="atividadeEmGrupo.html">Desafios</a>
+                <a href="mapa.html">Mapa</a>
+            </div>
+
+            <div>
+                <h3>Equipe</h3>
+                <p>Turma - CC1A42</p>
+                <p>Ci&ecirc;ncia da Computa&ccedil;&atilde;o</p>
+            </div>
+
+            <div>
+                <h3>Contato</h3>
+                <p>Goi&acirc;nia, GO</p>
+                <p>ecolearn@email.com</p>
+                <p>(62) 99153-5797</p>
+            </div>
+        </div>
+
+        <div class="assinatura-final">&copy; Copyright 2026 EcoLearn. Todos os direitos reservados.</div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        let totalPontos = 0;
+
+        const meta = 100;
+
+        // LISTA COMPLETA DE DESAFIOS
+        const desafios = [
+
+            {
+                titulo: "Separe 3 itens recicláveis hoje",
+                pontos: 10,
+                imagem: "CSS/imagens/Desafios/imgDesafio3.png"
+            },
+
+            {
+                titulo: "Economize água por 24h",
+                pontos: 20,
+                imagem: "CSS/imagens/Desafios/imgDesafio2.png"
+            },
+
+            {
+                titulo: "Evite plástico descartável por 48h",
+                pontos: 50,
+                imagem: "CSS/imagens/Desafios/imgDesafio4.jpg"
+            },
+
+            {
+                titulo: "Desligue luzes desnecessárias",
+                pontos: 30,
+                imagem: "CSS/imagens/Desafios/imgDesafio1.png"
+            },
+
+            {
+                titulo: "Use um transporte sustentável",
+                pontos: 20,
+                imagem: "CSS/imagens/Desafios/imgDesafio5.jpg"
+            },
+
+            {
+                titulo: "Plante uma muda de árvore",
+                pontos: 40,
+                imagem: "CSS/imagens/Desafios/imgDesafio6.jpg"
+            },
+
+            {
+                titulo: "Evite desperdício de comida",
+                pontos: 25,
+                imagem: "CSS/imagens/Desafios/imgDesafio7.jpg"
+            },
+
+            {
+                titulo: "Reutilize materiais recicláveis",
+                pontos: 15,
+                imagem: "CSS/imagens/Desafios/imgDesafio8.jpg"
+            },
+
+            {
+                titulo: "Use sacolas reutilizáveis",
+                pontos: 15,
+                imagem: "CSS/imagens/Desafios/imgDesafio9.jpg"
+            },
+
+            {
+                titulo: "Descarte óleo corretamente",
+                pontos: 35,
+                imagem: "CSS/imagens/Desafios/imgDesafio10.jpg"
+            },
+
+            {
+                titulo: "Reduza o tempo no banho",
+                pontos: 20,
+                imagem: "CSS/imagens/Desafios/imgDesafio11.jpg"
+            },
+
+            {
+                titulo: "Utilize menos papel hoje",
+                pontos: 10,
+                imagem: "CSS/imagens/Desafios/imgDesafio12.jpg"
+            },
+
+            {
+                titulo: "Faça coleta seletiva",
+                pontos: 30,
+                imagem: "CSS/imagens/Desafios/imgDesafio13.jpg"
+            },
+
+            {
+                titulo: "Evite desperdício de energia por 24h",
+                pontos: 25,
+                imagem: "CSS/imagens/Desafios/imgDesafio14.jpg"
+            },
+
+            {
+                titulo: "Faça uma horta em casa",
+                pontos: 40,
+                imagem: "CSS/imagens/Desafios/imgDesafio15.jpg"
+            }
+
+        ];
+
+        // EMBARALHAR DESAFIOS
+        function embaralhar(array) {
+
+            return array.sort(() => Math.random() - 0.5);
+
+        }
+
+        // GERAR DESAFIOS ALEATÓRIOS
+        function gerarDesafios() {
+
+            const grid =
+                document.getElementById("challengesGrid");
+
+            // LIMPA A GRID
+            grid.innerHTML = "";
+
+            // PEGA 5 DESAFIOS ALEATÓRIOS
+            const desafiosAleatorios =
+                embaralhar(desafios).slice(0, 4);
+
+            // CRIA OS CARDS
+            desafiosAleatorios.forEach(desafio => {
+
+                grid.innerHTML += `
+
+                    <div class="card">
+
+                        <img src="${desafio.imagem}"
+                        class="card-image"
+                        alt="Imagem do desafio">
+
+                        <div class="card-content">
+
+                            <h3>${desafio.titulo}</h3>
+
+                            <p class="points-tag">
+                                +${desafio.pontos} pontos
+                            </p>
+
+                            <button class="btn-concluir"
+                            onclick="adicionarPontos(${desafio.pontos}, this)">
+
+                                Concluir
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+        }
+
+        // SISTEMA DE PONTOS
+        function adicionarPontos(valor, botao) {
+
+            totalPontos += valor;
+
+            // LIMITE MÁXIMO
+            if (totalPontos > meta) {
+
+                totalPontos = meta;
+
+            }
+
+            // TEXTO DOS PONTOS
+            document.getElementById("currentPoints")
+                .innerText = totalPontos;
+
+            // PORCENTAGEM
+            let porcentagem =
+                (totalPontos / meta) * 100;
+
+            // BARRA
+            document.getElementById("progressBar")
+                .style.width = porcentagem + "%";
+
+            // BOTÃO
+            botao.disabled = true;
+
+            botao.innerText = "✓ Concluído";
+
+            botao.style.backgroundColor = "#5a7a5e";
+
+            // META COMPLETA
+            if (totalPontos >= meta) {
+
+                document.getElementById("progressBar")
+                    .style.backgroundColor = "#6dbd71";
+
+            }
+
+        }
+
+        // EXECUTA AO CARREGAR A PÁGINA
+        gerarDesafios();
+
+    </script>
+
+</body>
+
+</html>

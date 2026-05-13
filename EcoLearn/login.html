@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<link rel="stylesheet" href="CSS/loginR.css">
+</head>
+<body>
+
+  <header class="navbar">
+			<a class="logo" href="index.html">EcoLearn</a>
+
+			<nav>
+				<a href="index.html">Home</a>
+				<a href="Learning/learning.html">Aprendizado</a>
+				<a href="atividadeEmGrupo.html">Desafios</a>
+				<a href="mapa.html">Mapa</a>
+			</nav>
+
+			<button class="botao ativo-login" type="button" onclick="location.href='login.html'"><strong>LOGIN</strong></button>
+		</header>
+
+<div class="login-container">
+
+  <!-- LADO ESQUERDO -->
+  <div class="login-image">
+    <div class="imagem-grande"></div>
+    <div class="imagem-circulo"></div>
+  </div>
+
+  <!-- LADO DIREITO -->
+  <form class="login-form" onsubmit="location.href='Learning/learning.html'; return false;">
+    <h2>LOGIN</h2>
+
+    <input type="email" placeholder="E-mail" required pattern=".*@.*">
+    <input type="password" placeholder="Senha" required>
+
+    <button class="botao" type="submit">ENTRAR</button>
+  </form>
+
+</div>
+
+<footer class="pezinho">
+  <div class="caixa-novidades">
+    <a class="marca-pe" href="index.html">EcoLearn</a>
+
+    <form class="form-novidades">
+      <label for="newsletter-email">Receba novidades</label>
+      <input id="newsletter-email" type="email" placeholder="Seu e-mail">
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <div class="sitezinho">www.ecolearn.com.br</div>
+
+  <div class="colunas-pe">
+    <div>
+      <h3>Sobre</h3>
+      <p>Uma plataforma criada para aprender sustentabilidade com a&ccedil;&otilde;es simples, desafios e conte&uacute;dos pr&aacute;ticos.</p>
+    </div>
+
+    <div>
+      <h3>Links</h3>
+      <a href="index.html">Home</a>
+      <a href="Learning/learning.html">Aprendizado</a>
+      <a href="atividadeEmGrupo.html">Desafios</a>
+      <a href="mapa.html">Mapa</a>
+    </div>
+
+    <div>
+      <h3>Equipe</h3>
+      <p>Turma - CC1A42</p>
+      <p>Ci&ecirc;ncia da Computa&ccedil;&atilde;o</p>
+    </div>
+
+    <div>
+      <h3>Contato</h3>
+      <p>Goi&acirc;nia, GO</p>
+      <p>ecolearn@email.com</p>
+      <p>(62) 99153-5797</p>
+    </div>
+  </div>
+
+  <div class="assinatura-final">&copy; Copyright 2026 EcoLearn. Todos os direitos reservados.</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+:root {
+  --verde-escuro: #244332;
+  --verde: #2f684d;
+  --verde-medio: #82ad96;
+  --verde-claro: #dceee5;
+  --fundo: #eef6f0;
+  --texto: #1e3327;
+  --muted: #65766b;
+  --borda: rgba(36, 67, 50, 0.14);
+  --sombra: 0 24px 55px rgba(24, 49, 34, 0.16);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  background: linear-gradient(180deg, #dfeee4 0%, #f7fbf8 100%);
+  color: var(--texto);
+}
+
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 6%;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--borda);
+  backdrop-filter: blur(16px);
+}
+
+.logo {
+  color: var(--verde-escuro);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.navbar a:not(.logo) {
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: var(--verde-escuro);
+  font-weight: 600;
+  font-size: 0.94rem;
+  transition: 0.25s ease;
+}
+
+.navbar a:not(.logo):hover,
+.navbar a.ativo {
+  background: var(--verde-claro);
+}
+
+.navbar a.ativo {
+  background: var(--verde);
+  color: white;
+}
+
+.botao {
+  background: var(--verde-escuro);
+  color: white;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.botao:hover,
+.botao.ativo-login {
+  background: var(--verde);
+  transform: translateY(-2px);
+}
+
+.login-container {
+  width: min(1120px, 90%);
+  min-height: calc(100vh - 96px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 34px;
+  padding: 54px 0;
+}
+
+.login-image {
+  min-height: 560px;
+  background: linear-gradient(145deg, #284936, #6c987e);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.login-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0));
+}
+
+.imagem-grande {
+  width: min(76%, 320px);
+  aspect-ratio: 2 / 3;
+  background: url(imagens/Login/imgLogin2.png) center/cover;
+  border-radius: 160px 160px 8px 8px;
+  position: relative;
+  z-index: 1;
+  border: 8px solid var(--verde-medio);
+}
+
+.imagem-circulo {
+  position: absolute;
+  bottom: 54px;
+  right: 34px;
+  width: 180px;
+  height: 180px;
+  background: url(imagens/Login/imgLogin1.png) center/cover;
+  border-radius: 50%;
+  z-index: 2;
+  border: 8px solid var(--verde-claro);
+  box-shadow: 0 18px 35px rgba(21, 43, 30, 0.24);
+}
+
+.login-form {
+  min-height: 560px;
+  background: rgba(255,255,255,0.88);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: clamp(32px, 6vw, 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: var(--sombra);
+}
+
+.login-form h2 {
+  color: var(--verde-escuro);
+  margin: 0 0 34px;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  letter-spacing: 0.04em;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 16px 18px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  background: var(--verde-claro);
+  color: var(--texto);
+  outline: none;
+}
+
+.login-form input::placeholder {
+  color: var(--muted);
+}
+
+.login-form input:focus {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 4px rgba(47, 104, 77, 0.12);
+}
+
+.login-form .botao {
+  width: fit-content;
+  margin-top: 20px;
+}
+
+.pezinho {
+  width: 100%;
+  margin: 0;
+  padding: 58px 7% 26px;
+  background: linear-gradient(145deg, #063822 0%, #0b4a2f 100%);
+  color: white;
+  box-shadow: 0 26px 60px rgba(10, 50, 30, 0.22);
+}
+
+.caixa-novidades {
+  max-width: 1230px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 20px 32px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+}
+
+.marca-pe {
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.form-novidades {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.form-novidades label {
+  font-weight: 800;
+}
+
+.form-novidades input {
+  width: min(260px, 100%);
+  padding: 13px 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.09);
+  color: white;
+  outline: none;
+  margin: 0;
+}
+
+.form-novidades input::placeholder {
+  color: rgba(255,255,255,0.68);
+}
+
+.form-novidades button {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 6px;
+  background: #62b947;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sitezinho {
+  max-width: 1230px;
+  margin: 34px auto;
+  text-align: center;
+  font-weight: 800;
+  color: rgba(255,255,255,0.9);
+}
+
+.colunas-pe {
+  max-width: 1230px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1fr 1fr;
+  gap: 42px;
+  padding: 0 0 44px;
+}
+
+.pezinho h3 {
+  margin: 0 0 16px;
+  font-size: 1rem;
+}
+
+.pezinho p,
+.colunas-pe a {
+  display: block;
+  margin: 0 0 10px;
+  color: rgba(255,255,255,0.72);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.colunas-pe a:hover {
+  color: white;
+}
+
+.assinatura-final {
+  max-width: 1230px;
+  margin: 0 auto;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+  color: rgba(255,255,255,0.74);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    position: static;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .login-container {
+    grid-template-columns: 1fr;
+  }
+
+  .login-image,
+  .login-form {
+    min-height: auto;
+  }
+
+  .login-image {
+    height: 420px;
+  }
+
+  .caixa-novidades {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .colunas-pe {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 560px) {
+  .imagem-circulo {
+    width: 128px;
+    height: 128px;
+    right: 18px;
+  }
+}

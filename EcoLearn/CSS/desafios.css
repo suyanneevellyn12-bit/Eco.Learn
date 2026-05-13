@@ -1,0 +1,339 @@
+:root {
+  --verde-escuro: #244332;
+  --verde: #2f684d;
+  --verde-medio: #78a58b;
+  --verde-claro: #dceee5;
+  --fundo: #eef6f0;
+  --texto: #1e3327;
+  --muted: #627568;
+  --borda: rgba(36, 67, 50, 0.14);
+  --sombra: 0 22px 45px rgba(25, 53, 36, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  background: linear-gradient(180deg, #2c6a50 0%, #dfeee4 44%, #f7fbf8 100%);
+  color: var(--texto);
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 6%;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--borda);
+  backdrop-filter: blur(16px);
+}
+
+.logo {
+  color: var(--verde-escuro);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.navbar a:not(.logo) {
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: var(--verde-escuro);
+  font-weight: 600;
+  font-size: 0.94rem;
+  transition: 0.25s ease;
+}
+
+.navbar a:not(.logo):hover,
+.navbar a.ativo {
+  background: var(--verde-claro);
+}
+
+.navbar a.ativo {
+  background: var(--verde);
+  color: white;
+}
+
+.botao {
+  background: var(--verde-escuro);
+  color: white;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.botao:hover {
+  background: var(--verde);
+  transform: translateY(-2px);
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: 0 auto;
+  padding: 70px 0;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 28px;
+  color: white;
+  font-size: clamp(2.1rem, 5vw, 4rem);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-shadow: 0 12px 26px rgba(12, 31, 21, 0.22);
+}
+
+.progress-container {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  height: 32px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: 0 18px 35px rgba(13, 43, 27, 0.16);
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--verde-escuro), var(--verde-medio));
+  transition: width 0.6s ease, background-color 0.3s ease;
+}
+
+.progress-text {
+  text-align: left;
+  font-size: 1.04rem;
+  margin: 0 0 38px;
+  font-weight: 700;
+  color: white;
+}
+
+.challenges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  justify-content: center;
+}
+
+.card {
+  min-height: 390px;
+  background: rgba(255,255,255,0.92);
+  color: var(--texto);
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--sombra);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 55px rgba(25, 53, 36, 0.2);
+}
+
+.card-image {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(0.95);
+}
+
+.card-content {
+  padding: 22px;
+  text-align: left;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-content h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.35;
+  color: var(--verde-escuro);
+  min-height: 58px;
+}
+
+.points-tag {
+  width: fit-content;
+  margin: 14px 0 20px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--verde-claro);
+  font-weight: 800;
+  color: var(--verde);
+}
+
+.btn-concluir {
+  background: var(--verde-escuro);
+  color: white;
+  border: none;
+  padding: 13px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 800;
+  width: 100%;
+  margin-top: auto;
+  transition: 0.25s ease;
+}
+
+.btn-concluir:hover {
+  background: var(--verde);
+}
+
+.btn-concluir:disabled {
+  background: #6f8a78;
+  cursor: not-allowed;
+}
+
+.pezinho {
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 58px 7% 26px;
+  background: linear-gradient(145deg, #063822 0%, #0b4a2f 100%);
+  color: white;
+  box-shadow: 0 26px 60px rgba(10, 50, 30, 0.22);
+}
+
+.caixa-novidades {
+  max-width: 1230px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 20px 32px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+}
+
+.marca-pe {
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.form-novidades {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.form-novidades label {
+  font-weight: 800;
+}
+
+.form-novidades input {
+  width: min(260px, 100%);
+  padding: 13px 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.09);
+  color: white;
+  outline: none;
+}
+
+.form-novidades input::placeholder {
+  color: rgba(255,255,255,0.68);
+}
+
+.form-novidades button {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 6px;
+  background: #62b947;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sitezinho {
+  max-width: 1230px;
+  margin: 34px auto;
+  text-align: center;
+  font-weight: 800;
+  color: rgba(255,255,255,0.9);
+}
+
+.colunas-pe {
+  max-width: 1230px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1fr 1fr;
+  gap: 42px;
+  padding: 0 0 44px;
+}
+
+.pezinho h3 {
+  margin: 0 0 16px;
+  font-size: 1rem;
+}
+
+.pezinho p,
+.colunas-pe a {
+  display: block;
+  margin: 0 0 10px;
+  color: rgba(255,255,255,0.72);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.colunas-pe a:hover {
+  color: white;
+}
+
+.assinatura-final {
+  max-width: 1230px;
+  margin: 0 auto;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+  color: rgba(255,255,255,0.74);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    position: static;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .container {
+    padding-top: 42px;
+  }
+
+  .caixa-novidades {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .colunas-pe {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
